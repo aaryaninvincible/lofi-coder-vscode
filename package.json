@@ -1,0 +1,122 @@
+{
+  "name": "lofi-coder",
+  "displayName": "LoFi Coder",
+  "description": "Play lo-fi, ambient, and classical music directly inside VS Code without external apps.",
+  "version": "1.0.0",
+  "publisher": "lofi-coder-dev",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "lofi-coder-container",
+          "title": "LoFi Coder",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "lofi-coder-container": [
+        {
+          "type": "webview",
+          "id": "lofiCoderSidebarView",
+          "name": "LoFi Coder Player"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "lofiCoder.play",
+        "title": "Play Music",
+        "category": "LoFi Coder"
+      },
+      {
+        "command": "lofiCoder.pause",
+        "title": "Pause Music",
+        "category": "LoFi Coder"
+      },
+      {
+        "command": "lofiCoder.togglePlay",
+        "title": "Play/Pause Music",
+        "category": "LoFi Coder"
+      },
+      {
+        "command": "lofiCoder.skip",
+        "title": "Next Track",
+        "category": "LoFi Coder"
+      },
+      {
+        "command": "lofiCoder.previous",
+        "title": "Previous Track",
+        "category": "LoFi Coder"
+      },
+      {
+        "command": "lofiCoder.openMenu",
+        "title": "Open Music Menu",
+        "category": "LoFi Coder"
+      },
+      {
+        "command": "lofiCoder.addCustomSource",
+        "title": "Add Custom Track/Stream (YouTube URL or Local Path)",
+        "category": "LoFi Coder"
+      }
+    ],
+    "configuration": {
+      "title": "LoFi Coder",
+      "properties": {
+        "lofiCoder.autoPlay": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically play music on startup."
+        },
+        "lofiCoder.defaultGenre": {
+          "type": "string",
+          "enum": [
+            "lofi",
+            "ambient",
+            "classical"
+          ],
+          "default": "lofi",
+          "description": "Default music genre on startup."
+        },
+        "lofiCoder.volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 50,
+          "description": "Default playback volume (0-100)."
+        },
+        "lofiCoder.youtubeQuality": {
+          "type": "string",
+          "enum": [
+            "tiny",
+            "small",
+            "medium"
+          ],
+          "default": "tiny",
+          "description": "YouTube video quality. Lower quality reduces CPU and network usage."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/node": "^16.11.7",
+    "typescript": "^4.9.4"
+  }
+}
