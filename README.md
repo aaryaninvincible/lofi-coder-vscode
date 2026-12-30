@@ -4,6 +4,10 @@
 
 ---
 
+## Where to start
+
+Launch an Extension Development Host and test playback while switching editors. Check the settings section before packaging a build for the Marketplace.
+
 ## Features
 
 - **Activity Bar Panel**: A gorgeous dark glassmorphic media player loaded in the sidebar. Includes a live audio-oscillating visualizer.
